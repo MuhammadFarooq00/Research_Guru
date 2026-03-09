@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-skeptic: #EF4444;
+  --color-optimist: #22C55E;
+  --color-analyst: #3B82F6;
+  --color-historian: #A855F7;
+  --color-devils: #F59E0B;
+  --color-synthesizer: #06B6D4;
+  --color-futurist: #EC4899;
+}
+
+body {
+  @apply bg-gray-950 text-gray-100;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500;
+}
+
+/* Thinking animation */
+@keyframes thinking-dots {
+  0%, 20% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.thinking-dot {
+  animation: thinking-dots 1.4s infinite;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Status indicator pulse */
+.status-pulse {
+  @apply animate-pulse;
+}
+
+/* Card hover effects */
+.agent-card {
+  @apply transition-all duration-200;
+}
+
+.agent-card:hover {
+  @apply transform scale-[1.02];
+}
+
+/* Markdown content styling */
+.markdown-content h1 {
+  @apply text-2xl font-bold mb-4;
+}
+
+.markdown-content h2 {
+  @apply text-xl font-semibold mb-3;
+}
+
+.markdown-content h3 {
+  @apply text-lg font-medium mb-2;
+}
+
+.markdown-content p {
+  @apply mb-3;
+}
+
+.markdown-content ul, .markdown-content ol {
+  @apply ml-6 mb-3;
+}
+
+.markdown-content li {
+  @apply mb-1;
+}
+
+.markdown-content code {
+  @apply bg-gray-800 px-1 py-0.5 rounded text-sm;
+}
+
+.markdown-content pre {
+  @apply bg-gray-800 p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.markdown-content a {
+  @apply text-blue-400 hover:text-blue-300 underline;
+}
+
+/* Tool call styling */
+.tool-call {
+  @apply bg-gray-800/50 border border-gray-700 rounded-lg p-3 mb-2;
+}
+
+.tool-call-header {
+  @apply flex items-center gap-2 text-sm font-medium text-gray-300;
+}
+
+.tool-call-content {
+  @apply mt-2 text-sm text-gray-400;
+}
